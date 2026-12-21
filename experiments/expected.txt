@@ -1,0 +1,20 @@
+packets: P=6561 starts=2187 layouts=487 c=486
+discards: end, gap, representative, heavy, survives
+ranks: T=81 compulsory=0 choices=3 atom_sum/w=21788707/32417901 (0.672120)
+ranks: T=6561 compulsory=63 choices=205 atom_sum/w=3305837250550144/94972109516571735 (0.034809)
+control: length=30619 omitted_site=3061900630056226 collision_before=1 same_sum_after=0 pairs_with_discards=30618 mixed_pairs=2
+stages=6 terms=146
+uncoded=90 stage_labels=0 control=13
+layout: 2187 allowable starts, 487 translations
+ranks: both exact atom_sum/w fractions independently matched
+stages: collisions raw/coded/period-1 = [90, 0, 13]
+forbidden: exact hits before/after = 1/0, target site = 3061900630056226
+mixed counterexamples (lengths -> i, j, former residual) = {(1, 1459): (1209, 5583, 1094), (1459, 1): (4863, 9237, 5468)}
+Codes, m=2..128. 901120 label/triple tests, 256 encoded hits. Without coding, 27648 hits have mismatched labels.
+Packets. 3195207 site/layout pairs, 75350 matching-centre strings, including 2 long/long. Moving one long representative one place breaks the congruence in 2 of 2 controls.
+p=3, d=16, T=81, b=0, |U|=3, w=32417901. max scaled atom = 36/3. max conditional hits 47296780/3 <= rank mass 62177394/3 (2.21867 Q log P) < 32417901 correlated hits.
+p=9, d=8, T=81, b=0, |U|=3, w=32417901. max scaled atom = 36/3. max conditional hits 47297752/3 <= rank mass 62178186/3 (2.21869 Q log P) < 32417901 correlated hits.
+p=3, d=32, T=6561, b=0, |U|=205, w=1389835749023001. max scaled atom = 3276/205. max conditional hits 5666101399067266/205 <= rank mass 9803410218259986/205 (4.81636 Q log P) < 1389835749023001 correlated hits.
+p=3, d=32, T=6561, b=65, |U|=205, w=1389835749023001. max scaled atom = 3212/205. max conditional hits 5864366934263205/205 <= rank mass 9808493950153243/205 (4.81886 Q log P) < 1389835749023001 correlated hits.
+p=9, d=16, T=6561, b=65, |U|=205, w=1389835749023001. max scaled atom = 3212/205. max conditional hits 5864366908411407/205 <= rank mass 9808494898347505/205 (4.81886 Q log P) < 1389835749023001 correlated hits.
+p=81, d=8, T=6561, b=65, |U|=205, w=1389835749023001. max scaled atom = 3212/205. max conditional hits 5864366896921719/205 <= rank mass 9808495319767177/205 (4.81886 Q log P) < 1389835749023001 correlated hits.
