@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage[margin=25mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,microtype}
 \definecolor{ink}{HTML}{143B55}
 \definecolor{accent}{HTML}{006862}
 \usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=accent,
@@ -19,7 +19,7 @@ pdfauthor={Fernando Moreno Ruiz}]{hyperref}
 \newcommand{\fl}[1]{\lfloor #1\rfloor}
 \newcommand{\ce}[1]{\lceil #1\rceil}
 \newcommand{\dd}{\mathrm d}
-\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parskip}{2.6pt plus 1pt}
 \setlength{\parindent}{1.2em}
 \setlength{\emergencystretch}{1.4em}
 \setcounter{secnumdepth}{1}
@@ -36,7 +36,7 @@ avoiding consecutive sums}\\[11pt]
 {\small 21 December 2026 \quad $\cdot$ \quad AI-assisted research note}
 \end{center}
 \begin{abstract}
-We construct a strictly increasing sequence of positive integers avoiding sums of consecutive earlier terms. It has at least $y\exp(-C\sqrt{\log\log x})$ terms in every sufficiently large interval $[x,x+y)$ with $x^{\exp(-\sqrt{\log\log x})}\le y\le x$. We use DotCSV's colouring of packet centres. The new ingredient is to keep an equal number of representatives in each surviving block while varying their ranks. This controls forbidden sums locally. Stage labels of period three let us join stages without large gaps. The example has density zero and leaves both density questions open.
+For each fixed $\beta>0$ we construct a strictly increasing sequence of positive integers avoiding sums of consecutive earlier terms. It has at least $y\exp(-C_\beta\sqrt{\log\log x})$ terms in every interval $[x,x+y)$ with $x$ sufficiently large and $x^{\exp(-\beta\sqrt{\log\log x})}\le y\le x$. We use DotCSV's colouring of packet centres, proved here by a variant of the two-moment argument. Equal block sizes and variable ranks give a local bound on forbidden sums. We select ranks deterministically, one block at a time. Stage labels of period three let us join stages without large gaps. The example has density zero and leaves both density questions open.
 \end{abstract}
 
 \section{The local bound}
@@ -47,13 +47,13 @@ Call $a_1<a_2<\cdots$ in $\N=\{1,2,\ldots\}$ \emph{admissible} if
 The block can end anywhere before the target. Erd\H{o}s \cite{erdos,tracker} asked whether every such sequence satisfies $\limsup a_n/n=\infty$, and whether even $\sum_{a_n<x}1/a_n=o(\log x)$. Write $A(I)=\#\{n:a_n\in I\}$ and take natural logarithms throughout.
 
 \begin{theorem}\label{thm}
-For every fixed $\beta>0$ there are an admissible sequence $A$ and a constant $C_\beta$ such that, for all sufficiently large real $x$ and all real $y$,
+For each $\beta>0$ there is a constant $C_\beta$ such that for every admissible finite prefix there exist an admissible infinite extension $A$ and a threshold $x_0$ such that, for all real $x\ge x_0$ and all real $y$,
 \[
  x^{\exp(-\beta\sqrt{\log\log x})}\le y\le x
  \quad\Longrightarrow\quad
  A([x,x+y))\ \ge\ y\exp(-C_\beta\sqrt{\log\log x}).
 \]
-One may prescribe any admissible finite prefix. In particular, one sequence satisfies
+The threshold may depend on the prefix. In particular, one sequence satisfies
 \[
  a_n\le n\exp(C\sqrt{\log\log n}),\qquad
  a_{n+1}-a_n=a_n^{o(1)}
@@ -63,8 +63,8 @@ for every sufficiently large index. The constructed sequence has natural density
 
 Davis and Codex \cite{davis} studied reciprocal growth by constructing separated stages. DotCSV \cite{dot} obtained a lower bound $(\log x)\exp(-O(\sqrt{\log\log x}))$ for the reciprocal sum at every large cutoff. That estimate allows long gaps between stages. Here the counting estimate is local, including across stage boundaries. Summing it over dyadic intervals recovers the order of the cited reciprocal lower bound.
 
-\section{Two tools from the earlier construction}
-We give the precise input needed from \cite{dot}. Let $p=3^R$ with $R$ a power of two, let $d\ge8$ be a power of two, and set $P=p^d$. Congruences with halves use the inverse of $2$.
+\section{Colouring, coding and packets}
+Let $p=3^R$ with $R$ a power of two, let $d\ge8$ be a power of two, and set $P=p^d$. Congruences with halves use the inverse of $2$.
 \begin{inputlemma}
 For each $\ell$ coprime to $p$, there is a colouring of $\Z/P\Z$ with at most $\exp(O(d+\log p))$ colours such that three same-coloured integers $x,y,t$ satisfying
 \begin{equation}\label{centres}
@@ -72,7 +72,7 @@ For each $\ell$ coprime to $p$, there is a colouring of $\Z/P\Z$ with at most $\
 \end{equation}
 are equal modulo $P$.
 \end{inputlemma}
-This is the lemma at (6) of \cite[\S\S2--3]{dot}. Only the two values $\ell=1,1+2p^{3d/4}$ will be used. The colouring may depend on $\ell$. We use no bound from the infinite-stage argument there.
+This is (6) of \cite[\S\S2--3]{dot}. Appendix~\ref{colour} proves it using the same digit reduction with a finite Laurent polynomial argument for the moments. Only $\ell=1,1+2p^{3d/4}$ will be used. The colouring may depend on $\ell$.
 
 \paragraph{Coding labels.}
 Here is the prefix device of \cite[\S5]{dot}, also used at the outermost scale. Give each term $b_i$ of a finite or infinite strictly increasing list of positive integers a label $\lambda_i$. At prefix $i$ record $(i\bmod 2,\lambda_i,\lambda_{i+1})$, using a sentinel for a missing neighbour, including before the first term. Number the possible records by integers $r_i\in[0,m)$, allowing unused numbers. Set
@@ -95,7 +95,7 @@ For a packet $[a,a+L)$ one can take $r=a+c$ provided
 \begin{equation}\label{layout}
  c\equiv 2Qa+\tbinom L2+2Q/p\pmod{P/p}.
 \end{equation}
-Take $0\le c<Q$ congruent to $\binom L2+2Q/p$ modulo $Q$. Since $\gcd(2Q,P/p)=Q$, the allowable starts make up one residue class $a_0\bmod V$. This is the packet geometry of \cite[\S4]{dot}.
+Indeed summation gives $\sum_{i=0}^{L-1}g(a+i)-g(a+c)=2Q+p(2Qa+\binom L2-c)$. Take $c=2Q/p<Q$. Since $\binom L2=LQ$ and $P/p=QV$, the remaining condition is $2a+L\equiv0\bmod V$. Thus $a\equiv a_0=(V-1)/2\bmod V$. This is the packet geometry of \cite[\S4]{dot}.
 
 Suppose two endpoint packets in a cell and a target packet have common length $\ell$ and common centre colour for that length. Inside the cell we use only packets and discarded whole $P$-blocks between them. If a sum of the $g$-values of consecutive representatives from the first to the second equals the target's $g$-value, summing over the full span gives
 \[
@@ -108,75 +108,145 @@ where $x,y,t$ are the respective centres. This is equivalent to \eqn{centres}, s
 We will use both restrictions, even when the target is in a different cell.
 
 \section{Equal block sizes and variable ranks}\label{local}
-Consider one cell $J$ of consecutive integer sites, with $B\subseteq J$ forbidden for use as representatives. Estimates below are uniform for sufficiently large $T$. Our aim is to control the number of blocks of $k$ terms whose endpoint centres agree modulo $P$, even with a restriction on where they begin.
+Consider one cell $J$ of consecutive integer sites. A given set $B\subseteq J$ is forbidden for use as representatives. The following two lemmas apply to \emph{every fixed} $B$ and all sufficiently large $T$, with absolute constants. We first specify a finite distribution on choices inside each surviving block. The second lemma uses its averages to make simultaneous deterministic choices.
 
 \begin{lemma}\label{ranks}
-One can discard at most $2P+O(Q\abs B)$ sites in partial end blocks and whole $P$-blocks, and fix independent random packet choices in the remaining $P$-blocks, with these properties.
+One can discard at most $2P+110Q\abs B$ sites in partial end blocks and whole $P$-blocks and give each remaining block a distribution on packet choices with the following properties.
 \begin{enumerate}
-\item All representatives avoid $B$. Each remaining block contributes exactly
+\item All representatives avoid $B$. Each block contributes exactly
 $w=P-2Q\fl{T/8}$ representatives.
-\item In a remaining block, let $R(s)$ be the rank from $1$ to $w$ of the packet centred at offset $s$ from its left edge, or undefined if there is none. Then
+\item Let $R(s)$ be the rank from $1$ to $w$ of the packet centred at offset $s$ from the block's left edge. If there is none, put $R(s)=\bot$. Then
 \begin{equation}\label{anti}
- \sum_{s=0}^{P-1}\max_{1\le i\le w}\Prob(R(s)=i)\ll Q\log P .
+ \mathcal A=\sum_{s=0}^{P-1}\max_{1\le i\le w}\Prob(R(s)=i)\ll Q\log P .
 \end{equation}
 \end{enumerate}
-The count of discarded sites here excludes the compression inside remaining blocks.
+The count of discarded sites excludes the compression inside remaining blocks.
 \end{lemma}
 
 \begin{proof}
-Partition into blocks of length $P$ with a common origin uniform modulo $P$. Ignore the two partial blocks. Discard any full block with more than $T/100$ forbidden sites, at cost at most $100Q\abs B$. Also discard a block if a forbidden site is within $L$ sites of either end. The expected cost of this second test is $O(L\abs B)$.
+\emph{Layouts.} Use a common origin uniform modulo $P$. Ignore partial end blocks. Discard any full block with more than $T/100$ forbidden sites, at cost at most $100Q\abs B$. Discard a full block if a forbidden site is among its first or last $L$ sites. Each fixed forbidden site triggers this test with probability at most $2L/P$, costing at most $2L\abs B$ sites in expectation.
 
-As in \cite[\S4]{dot}, take candidate intervals of length $L$ at starts
+As in \cite[\S4]{dot}, let $M=L+V-1=2Q+V$ and take candidate intervals of length $L$ at starts
 \[
- a_0+jV+(L+V-1)\Z,\qquad 0\le j<(L+V-1)/V ,
+ a_0+jV+M\Z,\qquad 0\le j<M/V ,
 \]
-using one uniformly chosen $j$ per block. The period is divisible by $V$, so \eqn{layout} holds at every start. For a fixed site at most one $j$ puts it in a gap of length $V-1$, and at most one puts it at a candidate representative $a+c$. Discard the whole block if either happens to any forbidden site. This costs $O(PV\abs B/L)=O(Q\abs B)$ in expectation. Fix an outcome with at most the stated total loss. Keep only candidate intervals wholly in their block. The end test ensures every remaining forbidden site belongs to such an interval.
+using one uniform $j$ per surviving block. Since $V\mid M$, \eqn{layout} holds at every start. The $M/V$ translates of a gap of length $V-1$ are disjoint modulo $M$, as are the translates of a candidate representative $a+c$. Discard the block if a forbidden site falls in a gap or at such a representative. Conditional on the origin, the expected cost is at most $2PV\abs B/M\le TV\abs B\le Q\abs B$. The total expected loss is within the claimed bound, since $2L\le6Q$. Fix an outcome with at most this loss. Keep only candidates wholly in the block. The end test ensures that each remaining forbidden site lies in one, away from its representative.
 
-Each remaining block has $N=T/2+O(1)$ candidates, since their period is $2Q+V$ and $TV/Q\le1$. Those containing forbidden sites are compulsory, say $b\le T/100$ of them. We will compress all compulsory candidates and exactly $\fl{T/8}-b$ optional candidates. Every other site becomes a singleton. This proves the first assertion.
+\emph{Equal counts.} The number $N$ of full candidates differs from $P/M$ by at most two, by counting starts in an interval of length $P-L+1$. Thus $N=T/2+O(1)$ since $TV\le Q$. Candidates containing forbidden sites are compulsory, say $b\le T/100$ of them. Compress these and exactly $h=\fl{T/8}-b$ optional candidates. Every site outside the compressed candidates becomes a singleton. This gives the stated $w$.
 
-Order the $n=N-b$ optional candidates from left to right and split them into two lists of lengths $n_1=\fl{n/2}$ and $n_2=n-n_1$. Put $h=\fl{T/8}-b$. Independently in each block, choose an integer $U$ uniformly in
+Split the $n=N-b$ optional candidates in order into lists of sizes $n_1=\fl{n/2}$ and $n_2=n-n_1$. Let $U$ be uniform on the integers in
 \[
  [\ce{T/32},\fl{T/16}].
 \]
-Compress $U$ candidates from the first list and $h-U$ from the second. Both counts are feasible for large $T$. To compress $v$ out of $a$ candidates in a list, take exactly the positions $j$ where $\fl{jv/a}$ increases, starting with $j=1$.
+Compress $U$ from the first list and $h-U$ from the second. Both counts are feasible since $n_i\ge T/5$ and $T/10\le h\le T/8$ for large $T$. To compress $v$ out of $a$ candidates in a list, take exactly the positions $j$ where $\fl{jv/a}$ increases, starting with $j=1$.
 
-After the first $j$ optional candidates, the number $F_j$ of them compressed is
+\emph{Atoms.} The number compressed among the first $j$ optional candidates is
 \[
  F_j=\begin{cases}
  \fl{jU/n_1}, &0\le j\le n_1,\\
  U+\fl{(j-n_1)(h-U)/n_2},&n_1<j\le n .
  \end{cases}
 \]
-For $0<j<n$ this is the floor of an affine function of $U$ with slope $j/n_1$ or $(n-j)/n_2$. Thus
+Put $l_j=\min(j,n-j)$. For $0<j<n$, moving the integer $U$ inside the second floor shows that either formula is the floor of an affine function with slope $\alpha=j/n_1$ or $(n-j)/n_2$. In particular $\alpha\ge l_j/T$. A prescribed floor value confines $U$ to a half-open interval of length $1/\alpha$. There are at most $1+T/l_j$ such integers among at least $T/64$ choices. Therefore
 \begin{equation}\label{atom}
- \max_v\Prob(F_j=v)\ll\frac{1}{1+\min(j,n-j)}
+ \max_v\Prob(F_j=v)\le \frac{256}{1+l_j}\qquad(0\le j\le n),
 \end{equation}
-including the two endpoints, by counting integers in an interval and using $\asymp T$ choices of $U$.
+where the endpoints just use probability at most one.
 
-Inside optional candidate $j+1$, a site $s$ which becomes a singleton has rank $s+1-2Q(F_j+b_s)$, where $b_s$ counts earlier compulsory candidates. The joint event that $s$ is a singleton and has a specified rank forces one value of $F_j$. Thus \eqn{atom} applies without conditioning on survival. Summing over the $L$ sites in each optional candidate gives $O(Q\log P)$. The possible centres of compressed candidates cost at most $N$ in total, including compulsory ones. Sites outside all full candidates number $O(L+TV)=O(Q)$, from the two ends and the short gaps. Giving each such site cost one proves \eqn{anti}.
+At offset $s$ inside optional candidate $j+1$, let $b_s$ count preceding compulsory candidates. On the event that the site is a singleton,
+\[
+ R(s)=s+1-2Q(F_j+b_s).
+\]
+Thus for each $i$, the \emph{joint} event of a singleton and rank $i$ forces one value of $F_j$ or is empty. This bounds its probability by \eqn{atom} without conditioning on survival. At the middle offset only, a compressed candidate can also give a rank. Charge one extra unit there, using $\max_i(a_i+b_i)\le\max_i a_i+\max_i b_i$. A compulsory candidate has only this middle offset to charge.
+
+There are at most $2M+NV$ sites outside full candidates, allowing the two end strips and all gaps. Since $N=O(T)$, $TV\le Q$ and $L\le3Q$, the three contributions give
+\[
+ \mathcal A\le 256L\sum_{j=0}^{n-1}\frac{1}{1+l_j}
+                 +N+2M+NV
+ \le 512L(1+\log(n+1))+N+2M+NV.
+\]
+Each $l_j$ occurs at most twice. This proves \eqn{anti}.
 \end{proof}
 
+\subsection*{A block computed by hand}
+Take $p=3$, $d=16$ and $B=\varnothing$. We have $T=81$, $Q=531441$, $P=43046721$, $V=27$ and $M=1062909$. Start the first candidate at the block's left edge $a_0=13$. There are forty full periods followed by $P-40M=530361$ sites, too few for another candidate. The two lists have size $20$, $h=10$ and $w=32417901$. The three equally likely choices compress the following candidate numbers, from the floor rule.
+\[
+\begin{array}{c|rrrrrrrrrr}
+ U &\multicolumn{10}{c}{\text{compressed candidates}}\\ \hline
+ 3 &7&14&20&23&26&29&32&35&38&40\\
+ 4 &5&10&15&20&24&27&30&34&37&40\\
+ 5 &4& 8&12&16&20&24&28&32&36&40
+\end{array}
+\]
+
+In period $j$, let $f$ be the count in one row strictly before $j$. For any site $s$ the following rules give \emph{all} rank probabilities by putting mass $1/3$ at the indicated outcome from each row.
+\begin{itemize}
+\item For an uncompressed candidate use $s+1-2Qf$. For a compressed one use $\bot$ except at the centre, where the rank is $s+1-Q-2Qf$.
+\item On the following $26$ gap sites use $s+1-2QF_j$. In the final strip use $s+1-20Q$.
+\end{itemize}
+For example at $j=5$, $f=(0,0,1)$, and only the second row compresses. Away from the centre, two ranks and $\bot$ each have probability $1/3$. At the centre itself all three ranks differ. In the gap $F_5=(0,1,1)$, so the largest mass is $2/3$. At $j=20$ all rows compress with distinct earlier counts, giving zero off the centre and $1/3$ at it.
+
+Here are the numerators over three of the largest \emph{defined} rank probabilities. Each digit represents one period. The last column sums the forty digits.
+\[
+\begin{array}{l|cccc|r}
+ &1\text{--}10&11\text{--}20&21\text{--}30&31\text{--}40&\text{sum}\\ \hline
+ \text{off centre}&3332122221&2111111110&1111111111&2121221230&57\\
+ \text{centre}&3332122221&2111111111&1111111111&2121221233&61\\
+ \text{gap}&3332223222&2112211111&1121122122&2222322333&76
+\end{array}
+\]
+Consequently the left side of \eqn{anti} is exactly
+\begin{equation}\label{hand}
+ \mathcal A=\frac{(2Q)57+61+26\cdot76+3\cdot530361}{3}
+           =\frac{62177394}{3}=20725798 .
+\end{equation}
+The normalization is by all three choices, even when some give $\bot$.
+
 \begin{lemma}\label{pair}
-Suppose $Z$ is sufficiently large, $u=\log Z$, $\abs J\le Z^2$ and $P\le Z$. One can fix the choices in Lemma~\ref{ranks} so that simultaneously for every $2\le k\le Z^2$ and every real interval $I$ of length $Y$, the number of strings of $k$ consecutive representatives in the cell with first representative in $I$ and equal endpoint centres modulo $P$ is
+Suppose $Z$ is sufficiently large, $u=\log Z$, $\abs J\le Z^2$ and $P\le Z$. One can fix the choices in Lemma~\ref{ranks} so that simultaneously for every integer $2\le k\le Z^2$ and every real interval $I$ of length $Y$, the number of strings of $k$ consecutive representatives in the cell with first representative in $I$ and equal endpoint centres modulo $P$ is
 \begin{equation}\label{pairs}
  \ll (Y/P+1)Q\log P+Pu .
 \end{equation}
 \end{lemma}
 \begin{proof}
-Index just the remaining blocks consecutively. For fixed $k$, the endpoint of a string starting in block $i$ must be in block $i+q$ or $i+q+1$, where $q=\fl{(k-1)/w}$. This uses the common count $w$. Distinct centres in the same block cannot coincide modulo $P$. In a different block coincidence requires identical offsets, since all blocks in the cell have the same origin modulo $P$.
+Number the surviving blocks consecutively from $1$ to $m$, skipping discarded blocks. The assertion is immediate for $m=0$. Each block has $w$ representatives and a fixed layout. Its only remaining choice is $U$. Use the uniform average in Lemma~\ref{ranks} separately at each step below. Write $\mathcal A_t$ for \eqn{anti} in block $t$ and $\mathcal A_*=\max_t\mathcal A_t$.
 
-Let $X_i$ count all matching strings starting in block $i$, taking no restriction on the first site. For a fixed centre offset in the starting block, condition on that block. If the centre exists, the rank of the first packet fixes both the destination block and the required rank there. Nonexistent or same-block destinations contribute zero. By independence and \eqn{anti} summed over offsets in each of the two possible destination blocks,
+\emph{One test.} Fix $k$ and a consecutive range $E$ of $r$ starting blocks. For a start of rank $a$ in block $i\in E$ the required block and rank at the other end are
 \[
- 0\le X_i\le P,\qquad \E X_i\ll Q\log P.
+ t=i+\fl{(a+k-2)/w},\qquad c=1+((a+k-2)\bmod w).
 \]
-To obtain simultaneity, split the starting blocks into at most seven classes so that the $X_i$ in each class are independent. Indeed their random inputs have indices in $i+\{0,q,q+1\}$. The graph joining indices with intersecting input sets has maximum degree at most six, by taking nonzero differences of these three offsets. Greedy colouring suffices.
+Both integers are fixed by $(i,a,k,w)$ before choosing the destination layout's compressions. In particular $t-i$ is $q$ or $q+1$ for $q=\fl{(k-1)/w}$. For $q=0$, a start with $a\le w-k+1$ ends in the same block, and all others need the next surviving block, however many discarded blocks intervene. Ignore $t>m$ and $t=i$. In the latter case the two centres are distinct sites in a single block of length $P$ and cannot agree modulo $P$.
 
-Fix a consecutive range of $r$ starting blocks and one class in it. For its sum $S$, convexity on $[0,1]$ and independence give
+For destination $t$, put $D_t=E\cap\{t-q,t-q-1\}\cap[1,t-1]$ and $d_t=\#D_t$. Then $\sum_t d_t\le2r$. Let $Y_t$ count matching strings of this test ending in $t$. We have $0\le Y_t\le w\le P$, since each end rank allows only one start for fixed $k$.
+
+\emph{A bound for every history.} Fix arbitrarily the choices in blocks $1,\ldots,t-1$. For each $i\in D_t$ and offset $s$ in $i$ there is at most one start centred there. When that start requires destination $t$, it specifies a rank $c$. The two block origins agree modulo $P$ even if intervening blocks were discarded. A match therefore requires exactly $R_t(s)=c$. Its probability under the fresh uniform average in $t$ is at most $\max_v\Prob(R_t(s)=v)$ over defined ranks. Summing first over $s$ and then over $i$ gives
+\begin{equation}\label{fresh}
+ \underset{U_t}{\operatorname{avg}}\ Y_t \ \le\ d_t\mathcal A_t .
+\end{equation}
+Overlapping strings cause no problem since this step only adds their probabilities.
+
+\emph{All tests at once.} Use one test $\tau=(k,E)$ for each length and nonempty range. Their number $N_0$ is at most $Z^2m^2\le Z^6$. Restore the test superscript and associate to each test a positive rational product, initially $1$,
 \[
- \E\exp(S/P)\le\exp\big((e-1)\E S/P\big).
+ \Phi^\tau_j=\prod_{t=1}^j
+ \frac{P+Y_t^\tau}{P+d_t^\tau\mathcal A_t}.
 \]
-Thus $S\le(e-1)\E S+12Pu$ except with probability at most $Z^{-12}$. There are at most $7Z^6$ tests over classes, ranges and lengths. Fix a choice passing all tests. Summing over classes bounds the total by $O(rQ\log P+Pu)$. The blocks intersecting $I$ form a consecutive range of at most $Y/P+2$ remaining blocks. This gives \eqn{pairs}.
+After step $j-1$ every old product is fixed. By \eqn{fresh} the average of each next factor over $U_j$ is at most one. Hence
+\[
+ \underset{U_j}{\operatorname{avg}}\ \sum_\tau\Phi^\tau_j
+ \le\sum_\tau\Phi^\tau_{j-1}.
+\]
+This is an auxiliary uniform average for the given history, before making the choice. Choose a single $U_j$ for which the sum is at most that average. Induction gives $\sum_\tau\Phi^\tau_m\le N_0$, so each product is at most $Z^6$. This argument needs neither independent classes of strings nor a tail estimate.
+
+For each test use $\log(1+x)\le x$ for $x\ge0$ and $\log(1+x)\ge x/2$ for $0\le x\le1$, both by integrating $1/(1+x)$. Dropping superscripts,
+\[
+ 6u\ \ge\ \log\Phi_m
+ \ \ge\ \sum_t\left(\frac{Y_t}{2P}-\frac{d_t\mathcal A_t}{P}\right),
+ \qquad
+ \sum_t Y_t\le 4r\mathcal A_*+12Pu.
+\]
+The representative may differ from its centre, but both are in the same block. Thus we select blocks by the representative's physical position and test congruence by its centre. Surviving blocks meeting $I$ form a consecutive range of at most $Y/P+2$ blocks, because they are disjoint intervals of length $P$ with only the outer two possibly cut. Counting all their starts bounds those in $I$. This proves \eqn{pairs} for every real interval at once.
 \end{proof}
+
 \section{Filling a stage}\label{fill}
 We construct an internally admissible list in $[Z,Z^{3/2})$ for each sufficiently large real $Z$. Use
 \[
@@ -184,15 +254,17 @@ We construct an internally admissible list in $[Z,Z^{3/2})$ for each sufficientl
  m_*= \ce{\exp((\beta+1)s)},\quad
  H=Z^{1/(2m_*)},\quad F=\ce{H^4}.
 \]
-Thus $H$ grows faster than every fixed power of $u$, and $H=Z^{o(1)}$. Choose $R$ the least power of two with $R\log3\ge s$, and $d$ the least power of two with $d\ge16s$. In the preceding notation,
+Here $\log H\sim u\exp(-(\beta+1)s)/2$ and $\log u=s^2$. Thus $\log H/\log u\to\infty$ while $\log H/u\to0$, so $H$ grows faster than every fixed power of $u$ and $H=Z^{o(1)}$. Choose $R$ the least power of two with $R\log3\ge s$, and $d$ the least power of two with $d\ge16s$. For large $Z$, $s\le\log p<2s$ and $16s\le d<32s$, so
 \begin{equation}\label{budget}
  u^{16}\le P\le u^{64},\qquad T=P^{1/4}\ge u^4,\qquad d+\log p=O(s).
 \end{equation}
 
-Divide the stage into $m_*$ consecutive intervals $[A,AH)$, now called bands, starting at $A=Z$ and multiplying by $H$ at each step. The list will come from reference values $g(n)$ with labels consisting of the band number, the parity of the cell number within the band, the packet length and the corresponding centre colour. The possible label count is $\exp(O_\beta(s))$. Fix the encoding factor $D$ in \eqn{coding} in advance for this alphabet, and set $W=Dp$. Then
+Divide the stage into $m_*$ consecutive intervals $[A,AH)$, now called bands, starting at $A=Z$ and multiplying by $H$ at each step. The list will come from reference values $g(n)$ with labels consisting of the band number, the parity of the cell number within the band, the packet length and the corresponding centre colour. Let $K$ be the larger palette size for the two lengths. Appendix~\ref{colour} gives $\log K\le C_0(d+\log p)$ with $C_0$ absolute. We may allow $M_*=4m_*K$ labels, $m=2(M_*+1)^2$ records including the sentinel, and fix $D=32m^3$ before choosing any sites. With $W=Dp$,
 \begin{equation}\label{w}
- W\le\exp(O_\beta(s)),\qquad W\longrightarrow\infty .
+ \log W=\log p+\log256+6\log(M_*+1)
+ \le C_\beta^{(1)}s,\qquad W\ge p\longrightarrow\infty ,
 \end{equation}
+since $\log m_*\le(\beta+1)s+\log2$ and $d+\log p\le34s$.
 Use the integer sites $n$ in $[A/W+2,AH/W-2)$ for each band. Split these sites into consecutive cells of sizes between $F$ and $2F$, merging a short remainder with the last full cell. This is possible since each band has at least $Z^{1-o(1)}$ sites. The encoded term coming from $n$ differs from $Wn$ by at most $2W$, so it belongs to its intended band. We have $g(n)\ge A/D$ in this band and $g(n)\le AH/D$.
 
 \subsection*{Choice inside each cell}
@@ -207,7 +279,7 @@ Fix $k$ as above. If the string contributes, its average site equals
 \[
  \frac{g(n)/k-1}{p}=\frac{n}{k}-\frac{k-1}{pk}.
 \]
-These averages lie in a real interval $I$ of length $Y/k$ obtained by applying the same affine map to the half-open cell. At most $k$ strings can start to the left of $I$ and reach its left endpoint or beyond. Indeed they must straddle one fixed cut in the ordered list of earlier representatives of this band. Strings starting to the right of $I$ cannot contribute, by monotonicity. The interval $I$ meets at most three earlier cells, since $Y/k\le F$. By the choices made in these cells, \eqn{pairs} bounds the number of contributing strings for this $k$ by
+These averages lie in a real interval $I$ of length $Y/k$ obtained by applying the same affine map to the half-open cell. At most $k$ strings can start to the left of $I$ and reach its left endpoint or beyond. Indeed, cut the full ordered list of earlier representatives of this band just before the first one in or above $I$. If none exists there is no such string. Otherwise a contributing start below $I$ must be among the last $k-1$ positions before that single cut. Strings starting to the right of $I$ cannot contribute, by monotonicity. The interval $I$ meets at most three earlier cells, since $Y/k\le F$. By the choices made in these cells, \eqn{pairs} bounds the number of contributing strings for this $k$ by
 \[
  O\left(k+\frac{YQ\log P}{kP}+Q\log P+Pu\right).
 \]
@@ -217,17 +289,23 @@ Each gives at most one forbidden site. Writing $k=1+jQ$ with $j\ge1$ bounds the 
  \frac{P+Q\abs B}{Y}
  &\ll \frac{u\log P}{T}+\frac{P+QH^2+QHPu}{H^4}=o(1).\label{loss}
 \end{align}
-Here \eqn{budget} and the superpolynomial growth of $H$ in $u$ suffice. Lemma~\ref{ranks} therefore discards only $o(Y)$ sites outside the surviving full blocks. Each such block retains $w\ge3P/4$ representatives. Lemma~\ref{pair} lets us make the remaining choices while preserving its estimate for every subsequent use. In particular every cell retains at least $Y/2$ representatives. This completes the finite induction. No independence between different cells is needed.
+Here \eqn{budget} and the superpolynomial growth of $H$ in $u$ suffice. In particular $P\le Z$, $2F\le Z^2$ and $\ce H\le Z^2$ for large $Z$.
+
+For clarity, fix any earlier cells satisfying the induction requirements. The earlier representatives and their packet centres now determine $B$ for the next cell. Its size bound \eqn{loss} is uniform over these histories, so $2P+110Q\abs B\le Y/3$ for all sufficiently large $Z$. Lemma~\ref{ranks} fixes the layouts and leaves at least $2Y/3$ sites in full blocks. Each such block retains $w\ge3P/4$ representatives for every choice, so at least $Y/2$ representatives survive. Lemma~\ref{pair} fixes one choice for this cell satisfying every later request for an interval and length. None of the previous choices is altered. This is a finite induction for each stage, using no probability distribution across cells or stages. The prefix code is applied only after the stage is filled.
 
 \subsection*{Why the stage is admissible}
 Apply \eqn{coding} to the reference values of all retained sites in the stage with the labels specified above. Suppose an equality occurs. By \eqn{endpoints} the two source endpoints and target are in the same band, and the source lies in it. The reference equality gives $k\le H$. Distinct source cells with the same parity have at least one full intervening cell, contributing at least $F/2>H$ terms. The source must therefore lie in one cell. Two terms in a cell already exceed any term in it in reference value, since the width in sites is at most $2F=Z^{o(1)}$ and the least site is at least $Z/W=Z^{1-o(1)}$. Thus the target is in a later cell. Its length and centre colour agree with those at the source endpoints, so \eqn{centres} and \eqn{k} apply. Its site was forbidden by construction, a contradiction.
 
 \subsection*{Local counts on the physical scale}
-Write $B_Z$ for this stage after encoding. If $I\subseteq[Z,Z^{3/2})$ is an interval of length $Y$, then for absolute positive constants $c,C$,
+Write $B_Z$ for this stage after encoding. If $I\subseteq[Z,Z^{3/2})$ is an interval of length $Y$, then for all sufficiently large $Z$
 \begin{equation}\label{physical}
- cY/W-CF \ \le\ \#(B_Z\cap I)\ \le\ Y/W+C .
+ \frac{Y}{2W}-5F \ \le\ \#(B_Z\cap I)\ \le\ \frac{Y}{W}+5 .
 \end{equation}
-The upper bound follows from the spacing of the sites and the $2W$ error. For the lower bound erode $I$ by $2W$ at each end and consider the integer sites whose $Wn$ are still inside. The band margins cost $O(m_*)$ sites in total, and at most two cells are cut partway by the endpoints. Dropping these costs $O(F)$, since $m_*=o(F)$. All full cells retain at least half their sites, proving \eqn{physical}. In particular the top half of the stage in value contains $\gg Z^{3/2}/W$ terms.
+Each term differs from $Wn$ by less than $2W$, as the error is at most $D+D/8$. Expanding $I$ by $2W$ at each end gives the upper bound by lattice spacing. For the lower bound first take sites whose $Wn$ lies more than $2W$ inside $I$. There are at least $Y/W-5$. In each band the omitted margins have length two in site units at each end and cost at most four integer sites in total, using half-open intervals. At most two cells are cut by the shortened interval, costing at most $4F$ sites. The remaining whole cells retain at least half, giving
+\[
+ \#(B_Z\cap I)\ge\tfrac12(Y/W-5-4m_*-4F)\ge Y/(2W)-5F,
+\]
+since $m_*\le F$ and $F\ge3$ eventually. In particular $[Z^{3/2}/2,Z^{3/2})$ contains at least $Z^{3/2}/(8W)$ terms since $FW=Z^{o(1)}$.
 
 \section{Joining the stages}
 Take $Z_t=\exp((3/2)^t)$ and concatenate $B_{Z_t}$ in order for all $t\ge t_0$, with $t_0$ sufficiently large. Call the concatenation $b$. It is increasing and each stage is internally admissible. Give a term of stage $t$ the label $t\bmod 3$ and apply \eqn{coding} once more to this infinite list, with a fixed factor $D_0$. Write the result as $a_i=D_0 b_i+O(1)$.
@@ -236,21 +314,128 @@ For an equality with target in stage $t$, both endpoints would have to be in sta
 \[
  Z_{t-2}^2=Z_t^{8/9}<Z_t
 \]
-since all terms through stage $t-3$ are distinct positive integers below $Z_{t-2}$. If only the first endpoint is earlier, the sum includes the whole of stage $t-1$. Its mass, by \eqn{physical} on $[Z_t/2,Z_t)$, is $\gg Z_t^2/W_{t-1}>Z_{t+1}$, writing $W_{t-1}$ for that stage's $W$. Choose $t_0$ so these comparisons hold whenever the stages involved exist. Both endpoints in stage $t$ contradict internal admissibility. This proves admissibility of the infinite sequence.
+since all terms through stage $t-3$ are distinct positive integers below $Z_{t-2}$. If only the first endpoint is earlier, the sum includes the whole of stage $t-1$. Its mass, by \eqn{physical} on $[Z_t/2,Z_t)$, is at least $Z_t^2/(16W_{t-1})>Z_{t+1}$, writing $W_{t-1}=Z_t^{o(1)}$ for that stage's $W$. Choose $t_0$ so these comparisons hold whenever the stages involved exist. Both endpoints in stage $t$ contradict internal admissibility. This proves admissibility of the infinite sequence.
 
-To count in $[x,x+y)$ first pass to the interval $[x/D_0,(x+y)/D_0)$ and trim one unit at each end, enough for the final coding error. For large $x$ it meets at most two stages, so one portion has length $\gg y$. In that stage, $Z\le 2x$ and $\log Z$ is bounded above and below by fixed positive multiples of $\log x$. Thus $s=\sqrt{\log\log x}+O(1/\sqrt{\log\log x})$ and
+Given a finite admissible prefix with sum $S$, dilate this entire sequence by $S+1$ and put it after the prefix. Each nonempty segment of the prefix has sum in $[1,S]$, below every tail term. A sum crossing into the tail has such a nonzero residue modulo $S+1$. Thus the enlarged sequence is admissible. Allow $S=0$ for the empty prefix and set $D_1=(S+1)D_0$.
+
+\subsection*{Uniformity down to the shortest interval}
+Tail terms have the form $D_1 b_i+\varepsilon_i$ with $|\varepsilon_i|<D_1/8$. For $x,y$ in Theorem~\ref{thm} count first in $[x/D_1,(x+y)/D_1)$ trimmed by one unit at each end. For large $x$ the interval meets at most two stages since $Z_{t+1}/Z_t\to\infty$. One portion has length at least $y/(4D_1)$ as $y\to\infty$ uniformly. For its stage $Z$,
 \[
- \log(FW)\le O_\beta(s)+2(\log Z)\exp(-(\beta+1)s)
- =o\left((\log x)\exp(-\beta\sqrt{\log\log x})\right).
+ \tfrac23\log(x/D_1)\le\log Z\le\log(2x/D_1).
 \]
-Consequently $FW=o(y)$ uniformly in the stated range. The lower bound in \eqn{physical} now gives Theorem~\ref{thm}. Its upper bound, applied in the at most two stages meeting a rescaled octave with a fixed margin, gives $A([x,2x))=o(x)$ since $W\to\infty$. Summing over octaves proves natural density zero. Partial summation gives logarithmic density zero as well.
+Put $s_x=\sqrt{\log\log x}$. For fixed $D_1$ and all sufficiently large $x$, $\tfrac12\le(\log Z)/(\log x)\le2$. Thus $|s-s_x|\le(\log2)/s_x$ by subtracting the squares. With $L_x=(\log x)e^{-\beta s_x}$ we have
+\[
+ \frac{\log(FW)}{L_x}
+ \le\frac{\log 2+C_\beta^{(1)}s}{L_x}
+    +4\exp\big(-s_x+(\beta+1)(\log2)/s_x\big)\ \longrightarrow\ 0 .
+\]
+Indeed $F\le 2H^4$ and $4\log H=2(\log Z)/m_*$. Since $\log y\ge L_x\to\infty$, eventually $80D_1FW\le y$ uniformly. Now \eqn{physical} gives
+\[
+ A([x,x+y))\ge \frac{y}{8D_1W}-5F
+ \ge \frac{y}{16D_1W}
+ \ge y\exp\big(-(C_\beta^{(1)}+1)s_x\big).
+\]
+The last step uses \eqn{w} and absorbs the fixed $\log(16D_1)$ by increasing the threshold on $x$. This completes the count with a constant independent of the prescribed prefix.
 
-Applying the count on $[x/2,x)$ yields $A([1,x))\ge x\exp(-C'\sqrt{\log\log x})$ eventually. Taking $x=n\exp(2C'\sqrt{\log\log n})$ proves the index bound. Taking the left endpoint $x=a_n+1$ and the shortest allowed $y$ gives $a_{n+1}-a_n=a_n^{o(1)}$.
+The upper bound in \eqn{physical}, on the at most two stages meeting a rescaled octave expanded by one unit, gives $A([x,2x))=o(x)$ since $W\to\infty$. Summing over octaves proves natural density zero. Partial summation gives logarithmic density zero as well.
 
-Finally, given a finite admissible prefix with sum $S$, multiply the constructed tail by $S+1$ and put it after that prefix. An old sum is too small, and a crossing sum has nonzero residue modulo $S+1$. The argument for counts still works after this fixed dilation, since its additional logarithmic cost is constant and $FW=o(y)$ holds with the same slack. This completes the proof.
+Applying the count on $[x/2,x)$ yields $A([1,x))\ge x\exp(-C'\sqrt{\log\log x})$ eventually. Taking $x=n\exp(2C'\sqrt{\log\log n})$ proves the index bound since $\sqrt{\log\log x}/\sqrt{\log\log n}\to1$. Taking $x=a_n+1$ and the shortest allowed $y$ gives $a_{n+1}-a_n=a_n^{o(1)}$ as the lower count tends to infinity. This completes the proof of Theorem~\ref{thm}.
 
 \paragraph{Scope and attribution.}
-The construction uses the colouring, packet congruence, candidate layouts and prefix coding in \cite{dot}. The rank distribution, local exclusion estimate and assembly above address uniform counts. The accompanying computations are finite checks only. This note was developed and written with OpenAI Codex (GPT-6) and collaborating AI agents at the request of Fernando Moreno Ruiz. No human peer review or formal verification is claimed.
+DotCSV \cite{dot} supplied the centre-colouring theorem, the digit and moment method behind it, the packet geometry, the layout device and the prefix code. The contribution here is the uniform local count via equal block sizes, variable ranks, local exclusions and stage assembly. This revision of \cite{first} adds the worked example, replaces the concentration argument by the product selection in Lemma~\ref{pair}, makes the constants in \eqn{physical} explicit and includes a proof of the colouring theorem. The accompanying computations are finite checks only. OpenAI Codex (GPT-6) and collaborating AI agents developed and wrote this note at the request of Fernando Moreno Ruiz. No human peer review or formal verification is claimed.
+
+\appendix
+\section{A proof of the centre-colouring lemma}\label{colour}
+
+We give all details of the input from \cite[\S\S2--3]{dot}. The reduction to digits, the two squared moments and the succession of precisions are due to DotCSV. Here we use constant coefficients of Laurent polynomials for the moments. This gives a finite proof of the needed separation and colour count.
+
+\subsection*{Linear congruence and digits}
+Write $p=q^m$ with $q\ge3$, $m\ge1$. Suppose $\lambda=p b_0$ with $b_0$ coprime to $p$. We need colours modulo $p^a$ such that a monochromatic solution of
+\begin{equation}\label{linear}
+ U-V\equiv\lambda(W-V)\pmod{p^a}
+\end{equation}
+forces the three residues to agree to a given precision. We prove two bounds on the logarithm of the number of colours.
+\[
+ \begin{array}{c|c|c}
+  \text{range}&\text{forced modulus}&\text{logarithmic cost}\\ \hline
+  a\ge4&p^{\fl{a/4}}&O(am+\log q)\\
+  a\ge1,\ m=1&p^a&O(a+\log p)
+ \end{array}
+\]
+
+For each input $u$, set
+\[
+ \rho_{js}(u)=\{q^s\lambda^ju/p^a\}\quad(0\le j\le a,\ 0\le s\le m),
+ \qquad v_{js}(u)=\fl{q\rho_{js}(u)}\quad(s<m),
+\]
+where braces mean fractional part. Record every $\fl{8\rho_{js}(u)}$. For a monochromatic solution of \eqn{linear}, the difference
+\[
+ (\rho_{js}(U)-\rho_{js}(V))-(\rho_{j+1,s}(W)-\rho_{j+1,s}(V))
+\]
+is integral for $j<a$ and has absolute value below $1/4$. It vanishes. Taking $q$ times this identity minus the next one in $s$ gives the same relation for $v$ since $v_{js}=q\rho_{js}-\rho_{j,s+1}$. Row $a$ is zero. Define
+\[
+ f_{u,s}(z)=\sum_{j=0}^{a-1}v_{js}(u)z^{a-1-j},\qquad
+ G_s=(1-z)f_{V,s}+z f_{W,s}.
+\]
+Shifting the digit identity by one row gives
+\begin{equation}\label{edge}
+ f_{U,s}=G_s-z^a(v_{0s}(W)-v_{0s}(V)).
+\end{equation}
+If $p^b\mid W-V$ but $p^{b+1}\nmid W-V$, $b<a$, row $j=a-1-b$ detects this. Indeed the difference of the two $\rho_{j0}$ is congruent modulo one to $b_0^j((W-V)/p^b)/p$, a nonintegral multiple of $1/p$. Thus the two values of $\fl{p\rho_{j0}}$ differ. Their $m$ base-$q$ digits are the $v_{js}$ at this row, so for some $s$
+\begin{equation}\label{digit}
+ |[z^b](f_{W,s}-f_{V,s})|\ge1.
+\end{equation}
+Only coprimality was used, even for composite $p$.
+
+\subsection*{Two exact moments}
+Let $D'\ge10$ be an integer. Substitute $z=z(t)=(3+t+t^{-1})/D'$ and let $\langle h\rangle$ denote the constant Laurent coefficient of $h(z(t))$. For degree at most $2a$, this equals the average over the $(2a+1)$st roots of unity $t$, since each nonconstant power has exponent of absolute value at most $2a$. At these points $1/D'\le z\le5/D'\le1/2$. Add to the colour the two numbers
+\[
+ \left\langle z^i\sum_{s=0}^{m-1} f_{u,s}^2\right\rangle,\qquad i=0,1 .
+\]
+They are in $[0,4mq^2]$ since $0\le f_{u,s}\le 2q$ there. Multiplication by $(D')^{2a}$ makes them integers by expansion. Hence the cost of the two numbers is $O(\log m+\log q+a\log D')$ in the logarithm.
+
+Write $g_s=f_{W,s}-f_{V,s}$. Expanding $G_s^2$ and using equality of the two recorded moments for the three inputs gives
+\begin{equation}\label{var}
+ I:=\left\langle z(1-z)\sum_s g_s^2\right\rangle
+   =\left\langle \sum_s(f_{U,s}^2-G_s^2)\right\rangle.
+\end{equation}
+Indeed $G_s^2=(1-z)f_{V,s}^2+zf_{W,s}^2-z(1-z)g_s^2$. The left side is at least $\sum_s\langle g_s^2\rangle/(2D')$. For any real polynomial $g$ of degree below $a$, if $g(z(t))=\sum_{|j|<a}c_j t^j$, then $c_j=c_{-j}$ and $\langle g^2\rangle=\sum_j c_j^2$.
+
+For full precision take $q=p$, $m=1$, $D'=10$ and additionally record $v_{00}$. Equation \eqn{edge} gives $I=0$, so $g_0$ vanishes identically since substitution of the nonconstant $z(t)$ is injective. By \eqn{digit} and \eqn{linear} this gives full equality. The interval records cost $O(am)$ in the logarithm and the extra digit costs $\log p$. This proves the second bound.
+
+\subsection*{Partial precision}
+We need the elementary estimate
+\begin{equation}\label{laurent}
+ \frac{|[z^b]g|}{(D')^b}
+ \le \sqrt{2a-1}\,5^{a-1}\langle g^2\rangle^{1/2}\qquad(0\le b<a).
+\end{equation}
+For $|\xi|=1$, solve $t+t^{-1}=\xi-3$ using the root of modulus at least one, possible because the roots have product one. Then $|t|\le|\xi-3|+1\le5$ and $z(t)=\xi/D'$. Hence
+\[
+ |g(\xi/D')|\le 5^{a-1}\sum_j |c_j|
+ \le 5^{a-1}\sqrt{2a-1}\left(\sum_j c_j^2\right)^{1/2}.
+\]
+Averaging $\xi^{-b}g(\xi/D')$ over the $a$th roots of unity extracts the desired coefficient, proving \eqn{laurent}.
+
+Take $D'=\ce{2^{20}(16m q^2)^{2/a}}$. Then $a\log D'=O(a+\log m+\log q)$, giving the first colour bound. If $W,V$ disagree modulo $p^{\fl{a/4}}$, take $b<\fl{a/4}$ and $s$ as in \eqn{digit}. By \eqn{laurent}, the lower bound in \eqn{var}, and then \eqn{edge},
+\[
+ \frac{(D')^{-2b-1}}{2(2a-1)5^{2a-2}}
+ \le I \le 4m q^2 (5/D')^a .
+\]
+For the upper bound use $|f_{U,s}+G_s|\le4q$ and $|f_{U,s}-G_s|\le q(5/D')^a$ at every averaging point. We would obtain
+\[
+ (D')^{a-1-2b}\le8(2a-1)m q^2\,5^{3a-2}.
+\]
+But $a-1-2b\ge a/2$, so the left side is at least $16m q^2\,1024^a$, strictly larger since $2a-1\le 2^a$. This contradiction proves the partial precision claim by \eqn{linear}.
+
+\subsection*{Lifting the centre congruence}
+Return to $p=3^R$ and $P=p^d$. First record each residue modulo $p^4$. Suppose the colours so far force a solution of \eqn{centres} to agree modulo $p^h$, initially $h=4$. Write the three values as $s_0+p^h U,s_0+p^h V,s_0+p^h W$ with $0\le s_0<p^h$. For $a\le\min(h,d-h)$ substitute in \eqn{centres}, reduce modulo $p^{h+a}$ and cancel $p^h$. The term $p^{h+1}(V-U)(U+V)/2$ vanishes modulo $p^a$. Thus \eqn{linear} holds with
+\[
+ \lambda\equiv -\ell p\left(1+p(2s_0-\ell)/2\right)^{-1}
+ \pmod{p^a}.
+\]
+The parenthesis and $\ell$ are units. Choose $\lambda=p b_0$ with $b_0$ a unit, including for $a=1$. Each input uses its own lower residue to select the colouring rule for the next $a$ digits. Palettes can share names across all $s_0$ since a monochromatic solution already has the same $s_0$.
+
+While $h<d/2$, take $a=h$ and let $m$ be the least power of two at least $\max(1,\sqrt{R/a})$. Then $m\mid R$ since $R$ is a power of two and $m\le R$. Set $q=3^{R/m}$. Partial precision increases $h$ to $h+\fl{h/4}$ at logarithmic cost $O(am+R/m)=O(h+\sqrt{hR})$. These $h$ grow by a factor at least $8/7$ because $\fl{h/4}\ge h/7$ for $h\ge4$. Hence the costs sum to $O(d+\sqrt{dR})$ by two geometric series. Once $h\ge d/2$, use full precision at $a=d-h$ to finish. Including the initial record and final step gives logarithmic cost $O(d+\log p)$ as asserted.
 
 \begin{thebibliography}{9}
 \bibitem{erdos} P.~Erd\H{o}s, \emph{Some of my forgotten problems in number theory},
@@ -264,5 +449,7 @@ December 2026. See also their
 \href{https://github.com/1337isnot1337/solved-conjectures/blob/a62f5522b4893984045b9672925790c37d841258/research/erdos-839-consecutive-sums/geometric-blocks.md}{geometric-block manuscript} for counts on selected ranges.
 \bibitem{dot} DotCSV, \emph{Almost logarithmic reciprocal growth for sequences avoiding consecutive sums}, 17 December 2026, \S\S2--5, especially (6).
 \url{https://erdosproblemaday.com/submission/7beev2}.
+\bibitem{first} F.~Moreno Ruiz, \emph{Uniform short-interval counts for sequences avoiding consecutive sums}, first submission and review, 21 December 2026.
+\url{https://erdosproblemaday.com/submission/ejkrew}.
 \end{thebibliography}
 \end{document}
