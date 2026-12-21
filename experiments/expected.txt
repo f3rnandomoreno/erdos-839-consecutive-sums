@@ -18,3 +18,16 @@ p=3, d=32, T=6561, b=0, |U|=205, w=1389835749023001. max scaled atom = 3276/205.
 p=3, d=32, T=6561, b=65, |U|=205, w=1389835749023001. max scaled atom = 3212/205. max conditional hits 5864366934263205/205 <= rank mass 9808493950153243/205 (4.81886 Q log P) < 1389835749023001 correlated hits.
 p=9, d=16, T=6561, b=65, |U|=205, w=1389835749023001. max scaled atom = 3212/205. max conditional hits 5864366908411407/205 <= rank mass 9808494898347505/205 (4.81886 Q log P) < 1389835749023001 correlated hits.
 p=81, d=8, T=6561, b=65, |U|=205, w=1389835749023001. max scaled atom = 3212/205. max conditional hits 5864366896921719/205 <= rank mass 9808495319767177/205 (4.81886 Q log P) < 1389835749023001 correlated hits.
+hand: numerators over 3 for the forty periods
+side: 3332122221 2111111110 1111111111 2121221230 sum=57
+middle: 3332122221 2111111111 1111111111 2121221233 sum=61
+gap: 3332223222 2112211111 1121122122 2222322333 sum=76
+hand: A=20725798 w=32417901
+selection: lengths=27 ranges=10 tests=270 histories=40 complete=81
+selection: U=(3, 4, 5, 5) max_product=17568695/16208857
+control: copied choice yields 32417901 > 20725798 at k=32417902
+colour: exhaustive partial p=9 m=1 a=4 unit=1 coarse_nontrivial=2248 violations=232->0
+colour: exhaustive full p=9 m=1 a=4 unit=2 coarse_nontrivial=1458 violations=1458->0
+colour: exhaustive partial p=9 m=2 a=4 unit=1 coarse_nontrivial=0 violations=0->0
+colour: sample partial p=81 m=2 a=4 unit=1 coarse_nontrivial=1 violations=1->0
+lift: p=3 h=a=4 both lengths solutions=1062882
