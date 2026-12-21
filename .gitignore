@@ -1,0 +1,12 @@
+.research/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+Sala/
+
+tmp/
+*.aux
+*.out
+*.log
